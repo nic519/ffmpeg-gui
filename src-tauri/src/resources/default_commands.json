@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "templates": [
+    {
+      "id": "audio_to_mp3",
+      "name": "音频转MP3",
+      "category": "音频",
+      "description": "将音频文件转换为MP3格式",
+      "command": "ffmpeg -i {file} -codec:a libmp3lame -b:a {param:bitrate}k {file.path}.mp3",
+      "params": {
+        "bitrate": {
+          "type": "select",
+          "label": "码率 (kbps)",
+          "default": "320",
+          "options": ["128", "192", "256", "320"]
+        }
+      },
+      "icon": "🎵"
+    },
+    {
+      "id": "extract_audio",
+      "name": "提取音频",
+      "category": "音频",
+      "description": "从视频文件中提取音频",
+      "command": "ffmpeg -i {file} -vn -acodec copy {file.path}.{param:format}",
+      "params": {
+        "format": {
+          "type": "select",
+          "label": "音频格式",
+          "default": "aac",
+          "options": ["aac", "mp3", "wav", "flac"]
+        }
+      },
+      "icon": "🎤"
+    },
+    {
+      "id": "video_compress",
+      "name": "视频压缩",
+      "category": "视频",
+      "description": "压缩视频文件大小",
+      "command": "ffmpeg -i {file} -vcodec libx264 -crf {param:quality} -preset {param:preset} {file.path}_compressed{file.ext}",
+      "params": {
+        "quality": {
+          "type": "number",
+          "label": "质量 (CRF)",
+          "default": 23,
+          "min": 18,
+          "max": 28
+        },
+        "preset": {
+          "type": "select",
+          "label": "编码速度",
+          "default": "medium",
+          "options": ["ultrafast", "fast", "medium", "slow"]
+        }
+      },
+      "icon": "🎬"
+    }
+  ]
+}
